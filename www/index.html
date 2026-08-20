@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>PulseKicks - Loja de Tênis Esportivos</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts: Inter & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              orange: '#FF5722',
+              'orange-dark': '#E64A19',
+              'orange-light': '#FF8A65',
+              navy: '#0B132B',
+              'navy-dark': '#060B19',
+              'navy-light': '#1C2541',
+              'navy-card': '#151E36',
+              accent: '#3A506B'
+            }
+          },
+          fontFamily: {
+            heading: ['Outfit', 'sans-serif'],
+            body: ['Plus Jakarta Sans', 'sans-serif']
+          },
+          boxShadow: {
+            'glow-orange': '0 8px 25px -4px rgba(255, 87, 34, 0.4)',
+            'glow-navy': '0 10px 30px -5px rgba(11, 19, 43, 0.5)',
+            'card': '0 4px 20px -2px rgba(0, 0, 0, 0.08)'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    .font-heading {
+      font-family: 'Outfit', sans-serif;
+    }
+    /* Esconder barra de rolagem */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-900 text-slate-800 antialiased min-h-screen flex justify-center selection:bg-brand-orange selection:text-white">
+
+  <!-- Container Mobile Frame simulando App Smartphone (Responsivo e centrado) -->
+  <div id="app" class="w-full max-w-md bg-white min-h-screen relative flex flex-col shadow-2xl overflow-x-hidden border-x border-slate-200">
+    
+    <!-- Top Header App Bar -->
+    <header class="sticky top-0 z-30 bg-brand-navy/95 backdrop-blur-md text-white px-5 pt-3 pb-3 border-b border-brand-navy-light/40 shadow-sm transition-all duration-300">
+      <div class="flex items-center justify-between">
+        <!-- Brand & Logo -->
+        <div class="flex items-center space-x-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-orange-dark to-brand-orange flex items-center justify-center shadow-glow-orange">
+            <i data-lucide="zap" class="w-5 h-5 text-white stroke-[2.5]"></i>
+          </div>
+          <div>
+            <div class="flex items-center space-x-1">
+              <span class="font-heading font-black text-xl tracking-wider text-white">PULSE<span class="text-brand-orange">KICKS</span></span>
+            </div>
+            <p class="text-[10px] text-slate-400 font-medium tracking-wide uppercase">Performance & Style</p>
+          </div>
+        </div>
+
+        <!-- Action Icons: Favorites & Cart Button -->
+        <div class="flex items-center space-x-2">
+          <!-- Notification / Favoritos -->
+          <button onclick="toggleFavoritesModal()" class="w-10 h-10 rounded-full bg-brand-navy-light/60 hover:bg-brand-navy-light text-slate-300 hover:text-white flex items-center justify-center transition-all relative">
+            <i data-lucide="heart" class="w-5 h-5"></i>
+            <span id="fav-badge" class="hidden absolute top-1.5 right-1.5 w-2.5 h-2.5 bg-brand-orange rounded-full ring-2 ring-brand-navy"></span>
+          </button>
+          
+          <!-- Botão Carrinho -->
+          <button onclick="openCart()" class="w-10 h-10 rounded-full bg-brand-orange hover:bg-brand-orange-dark text-white flex items-center justify-center transition-all shadow-glow-orange relative transform active:scale-95">
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            <span id="cart-badge" class="hidden absolute -top-1 -right-1 bg-brand-navy text-white text-[11px] font-extrabold w-5 h-5 rounded-full flex items-center justify-center border-2 border-brand-orange scale-100 transition-transform">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra de Busca -->
+      <div class="mt-3 relative">
+        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+        <input 
+          type="text" 
+          id="search-input"
+          oninput="handleSearch(this.value)"
+          placeholder="Buscar tênis de corrida, basquete, treino..." 
+          class="w-full bg-brand-navy-light/70 text-white placeholder-slate-400 text-xs rounded-xl pl-9 pr-8 py-2.5 outline-none border border-transparent focus:border-brand-orange/60 focus:bg-brand-navy-light transition-all"
+        >
+        <button id="clear-search" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Conteúdo Principal Scrollável -->
+    <main class="flex-1 pb-24 overflow-y-auto">
+
+      <!-- Hero Banner Promo -->
+      <section class="p-4">
+        <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-brand-navy via-brand-navy-light to-brand-navy p-5 text-white shadow-glow-navy border border-brand-navy-light">
+          <div class="absolute -right-8 -bottom-8 w-44 h-44 bg-brand-orange/20 rounded-full blur-2xl"></div>
+          
+          <div class="relative z-10 max-w-[62%]">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-brand-orange text-white text-[10px] font-extrabold uppercase tracking-wider mb-2">
+              Lançamento 2026
+            </span>
+            <h2 class="font-heading font-extrabold text-xl leading-tight text-white">
+              ULTRA BOOST <br><span class="text-brand-orange">TURBO SPEED</span>
+            </h2>
+            <p class="text-slate-300 text-xs mt-1 leading-snug">
+              Amortecimento reativo e leveza incomparável para corridas de alta performance.
+            </p>
+            <div class="mt-3 flex items-center space-x-2">
+              <span class="font-heading font-black text-lg text-white">R$ 549,90</span>
+              <span class="text-[11px] text-slate-400 line-through">R$ 699,90</span>
+            </div>
+            <button onclick="quickAddHero()" class="mt-3 px-3.5 py-2 bg-brand-orange hover:bg-brand-orange-dark text-white rounded-xl text-xs font-bold flex items-center space-x-1.5 shadow-glow-orange active:scale-95 transition-all">
+              <span>Comprar Agora</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+
+          <!-- Imagem Destaque Hero -->
+          <div class="absolute -right-4 top-1/2 -translate-y-1/2 w-40 h-40 flex items-center justify-center">
+            <img 
+              src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&auto=format&fit=crop&q=80" 
+              alt="Ultra Boost Turbo Speed" 
+              class="w-full h-auto object-contain transform -rotate-12 hover:rotate-0 hover:scale-105 transition-transform duration-500 drop-shadow-[0_15px_15px_rgba(0,0,0,0.6)]"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- Categorias Horizontais (Pills) -->
+      <section class="px-4 py-1">
+        <div class="flex items-center justify-between mb-2.5">
+          <h3 class="font-heading font-bold text-sm text-brand-navy">Categorias</h3>
+          <span id="product-count" class="text-xs font-semibold text-brand-orange">8 produtos</span>
+        </div>
+        <div id="category-pills" class="flex space-x-2 overflow-x-auto no-scrollbar pb-1">
+          <!-- Gerado via JS -->
+        </div>
+      </section>
+
+      <!-- Banner de Benefícios Rápidos -->
+      <section class="px-4 py-2">
+        <div class="grid grid-cols-3 gap-2 bg-slate-50 border border-slate-200/80 rounded-xl p-2.5 text-center">
+          <div class="flex flex-col items-center">
+            <i data-lucide="truck" class="w-4 h-4 text-brand-orange mb-1"></i>
+            <span class="text-[10px] font-bold text-brand-navy">Frete Grátis</span>
+            <span class="text-[9px] text-slate-500">Brasil todo</span>
+          </div>
+          <div class="flex flex-col items-center border-x border-slate-200">
+            <i data-lucide="shield-check" class="w-4 h-4 text-brand-navy mb-1"></i>
+            <span class="text-[10px] font-bold text-brand-navy">100% Original</span>
+            <span class="text-[9px] text-slate-500">Garantia Oficial</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <i data-lucide="refresh-cw" class="w-4 h-4 text-brand-orange mb-1"></i>
+            <span class="text-[10px] font-bold text-brand-navy">Troca Grátis</span>
+            <span class="text-[9px] text-slate-500">Até 30 dias</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Grid de Tênis (Produtos) -->
+      <section class="px-4 py-2">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-heading font-bold text-base text-brand-navy flex items-center space-x-1.5">
+            <span>Destaques & Lançamentos</span>
+            <span class="w-2 h-2 rounded-full bg-brand-orange animate-ping"></span>
+          </h3>
+          <button onclick="toggleSort()" class="text-xs font-semibold text-slate-500 hover:text-brand-navy flex items-center space-x-1 bg-white px-2 py-1 rounded-md border border-slate-200 shadow-sm">
+            <i data-lucide="arrow-up-down" class="w-3 h-3 text-brand-orange"></i>
+            <span id="sort-label">Ordenar</span>
+          </button>
+        </div>
+
+        <!-- Lista de Produtos Grid -->
+        <div id="products-grid" class="grid grid-cols-2 gap-3.5">
+          <!-- Renderizado pelo JavaScript -->
+        </div>
+
+        <!-- Estado Vazio -->
+        <div id="no-results" class="hidden flex flex-col items-center justify-center py-12 text-center">
+          <div class="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center text-slate-400 mb-3">
+            <i data-lucide="search-x" class="w-8 h-8"></i>
+          </div>
+          <h4 class="font-heading font-bold text-slate-700 text-sm">Nenhum tênis encontrado</h4>
+          <p class="text-xs text-slate-400 mt-1 max-w-[200px]">Tente buscar por outro termo ou limpe os filtros.</p>
+          <button onclick="clearSearch()" class="mt-3 px-4 py-1.5 bg-brand-navy text-white text-xs font-bold rounded-lg">Limpar Busca</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar Mobile App -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-brand-navy text-slate-400 border-t border-brand-navy-light/40 z-30 px-6 py-2 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <button onclick="switchTab('home')" id="tab-home" class="flex flex-col items-center space-y-1 text-brand-orange transition-colors">
+          <i data-lucide="home" class="w-5 h-5"></i>
+          <span class="text-[10px] font-bold">Início</span>
+        </button>
+        <button onclick="switchTab('catalog')" id="tab-catalog" class="flex flex-col items-center space-y-1 hover:text-slate-200 transition-colors">
+          <i data-lucide="grid" class="w-5 h-5"></i>
+          <span class="text-[10px] font-medium">Modelos</span>
+        </button>
+        
+        <!-- Botão Flutuante Central -->
+        <button onclick="openCart()" class="relative -top-5 flex flex-col items-center group">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-brand-orange-dark to-brand-orange text-white flex items-center justify-center shadow-glow-orange border-4 border-brand-navy group-active:scale-90 transition-transform">
+            <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+            <span id="nav-cart-count" class="hidden absolute -top-1 -right-1 bg-white text-brand-orange text-[10px] font-black w-4 h-4 rounded-full flex items-center justify-center shadow">0</span>
+          </div>
+          <span class="text-[10px] font-bold text-white mt-0.5">Carrinho</span>
+        </button>
+
+        <button onclick="switchTab('favs')" id="tab-favs" class="flex flex-col items-center space-y-1 hover:text-slate-200 transition-colors">
+          <i data-lucide="heart" class="w-5 h-5"></i>
+          <span class="text-[10px] font-medium">Favoritos</span>
+        </button>
+        <button onclick="openInfoModal()" id="tab-profile" class="flex flex-col items-center space-y-1 hover:text-slate-200 transition-colors">
+          <i data-lucide="user" class="w-5 h-5"></i>
+          <span class="text-[10px] font-medium">Perfil</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ================= MODAL DETALHES DO PRODUTO ================= -->
+    <div id="product-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden flex items-end justify-center transition-opacity duration-300">
+      <div id="product-modal-content" class="w-full max-w-md bg-white rounded-t-3xl p-5 max-h-[90vh] overflow-y-auto transform translate-y-full transition-transform duration-300 shadow-2xl relative">
+        <div class="w-12 h-1.5 bg-slate-300 rounded-full mx-auto mb-3 cursor-pointer" onclick="closeProductModal()"></div>
+        <button onclick="closeProductModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+
+        <div id="modal-details-body">
+          <!-- Conteúdo dinâmico preenchido por JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= DRAWER DO CARRINHO ================= -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden flex items-end justify-center transition-opacity duration-300">
+      <div id="cart-drawer-content" class="w-full max-w-md bg-white rounded-t-3xl flex flex-col max-h-[92vh] transform translate-y-full transition-transform duration-300 shadow-2xl">
+        <!-- Cart Header -->
+        <div class="p-4 border-b border-slate-100 flex items-center justify-between">
+          <div class="flex items-center space-x-2">
+            <div class="w-8 h-8 rounded-lg bg-brand-orange/10 text-brand-orange flex items-center justify-center font-bold">
+              <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+            </div>
+            <h3 class="font-heading font-extrabold text-lg text-brand-navy">Meu Carrinho</h3>
+            <span id="cart-items-total-tag" class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full font-bold">0 itens</span>
+          </div>
+          <button onclick="closeCart()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Lista de Itens do Carrinho -->
+        <div id="cart-items-list" class="flex-1 overflow-y-auto p-4 space-y-3 divide-y divide-slate-100">
+          <!-- Gerado pelo JS -->
+        </div>
+
+        <!-- Footer do Carrinho (Resumo e Checkout) -->
+        <div id="cart-footer" class="p-4 bg-slate-50 border-t border-slate-200">
+          <!-- Cupom de Desconto -->
+          <div class="flex space-x-2 mb-3">
+            <input 
+              type="text" 
+              id="coupon-input"
+              placeholder="Cupom: PULSE10" 
+              class="flex-1 uppercase bg-white border border-slate-200 text-xs px-3 py-2 rounded-lg font-bold outline-none focus:border-brand-orange"
+            >
+            <button onclick="applyCoupon()" class="px-3 py-2 bg-brand-navy text-white text-xs font-bold rounded-lg hover:bg-brand-navy-light active:scale-95 transition-all">
+              Aplicar
+            </button>
+          </div>
+
+          <!-- Resumo Financeiro -->
+          <div class="space-y-1.5 text-xs text-slate-600 mb-3 font-medium">
+            <div class="flex justify-between">
+              <span>Subtotal:</span>
+              <span id="cart-subtotal" class="font-bold text-slate-800">R$ 0,00</span>
+            </div>
+            <div id="coupon-discount-row" class="hidden flex justify-between text-green-600 font-bold">
+              <span>Desconto (PULSE10 -10%):</span>
+              <span id="coupon-discount-val">- R$ 0,00</span>
+            </div>
+            <div class="flex justify-between">
+              <span>Frete:</span>
+              <span id="cart-shipping" class="text-green-600 font-bold">GRÁTIS</span>
+            </div>
+            <div class="flex justify-between text-sm font-heading font-black text-brand-navy pt-2 border-t border-slate-200">
+              <span>Total:</span>
+              <span id="cart-total" class="text-base text-brand-orange font-black">R$ 0,00</span>
+            </div>
+          </div>
+
+          <!-- Botão Finalizar -->
+          <button onclick="checkoutOrder()" class="w-full py-3.5 bg-gradient-to-r from-brand-orange to-brand-orange-dark hover:brightness-110 text-white font-heading font-extrabold text-sm rounded-xl shadow-glow-orange active:scale-98 transition-all flex items-center justify-center space-x-2">
+            <span>Finalizar Compra via WhatsApp</span>
+            <i data-lucide="check-circle" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= MODAL FAVORITOS ================= -->
+    <div id="fav-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden flex items-end justify-center transition-opacity duration-300">
+      <div id="fav-modal-content" class="w-full max-w-md bg-white rounded-t-3xl flex flex-col max-h-[85vh] p-4 transform translate-y-full transition-transform duration-300 shadow-2xl">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+          <div class="flex items-center space-x-2">
+            <i data-lucide="heart" class="w-5 h-5 text-brand-orange fill-brand-orange"></i>
+            <h3 class="font-heading font-extrabold text-lg text-brand-navy">Meus Favoritos</h3>
+          </div>
+          <button onclick="toggleFavoritesModal()" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-600">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div id="fav-items-list" class="flex-1 overflow-y-auto py-3 space-y-3">
+          <!-- Dinâmico -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-brand-navy text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-2xl border border-brand-orange flex items-center space-x-2 opacity-0 pointer-events-none transition-all duration-300 transform translate-y-4">
+      <i data-lucide="check" class="w-4 h-4 text-brand-orange"></i>
+      <span id="toast-message">Item adicionado ao carrinho!</span>
+    </div>
+
+  </div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    // ================= DADOS DOS PRODUTOS =================
+    const PRODUCTS = [
+      {
+        id: 1,
+        name: "Nike Air Zoom Pegasus Orange",
+        category: "Corrida",
+        price: 549.90,
+        oldPrice: 699.90,
+        rating: 4.9,
+        reviewsCount: 128,
+        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&auto=format&fit=crop&q=80",
+        description: "O tênis de corrida ideal para alta performance. Amortecimento responsivo Zoom Air duplo e cabedal ultra respirável em mesh projetado.",
+        sizes: [38, 39, 40, 41, 42, 43],
+        badge: "Mais Vendido",
+        colors: ["Laranja / Branco", "Azul Escuro / Neon"]
+      },
+      {
+        id: 2,
+        name: "Adidas Ultraboost Midnight Blue",
+        category: "Treino",
+        price: 679.90,
+        oldPrice: 799.90,
+        rating: 4.8,
+        reviewsCount: 94,
+        image: "https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?w=600&auto=format&fit=crop&q=80",
+        description: "Tecnologia Boost de amortecimento infinito com estética moderna em tom azul marinho profundo. Conforto incomparável para treino ou dia a dia.",
+        sizes: [37, 38, 39, 40, 41, 42],
+        badge: "Destaque",
+        colors: ["Azul Marinho", "Preto Puro"]
+      },
+      {
+        id: 3,
+        name: "Puma Clyde Court Blaze",
+        category: "Basquete",
+        price: 499.90,
+        oldPrice: 599.90,
+        rating: 4.7,
+        reviewsCount: 63,
+        image: "https://images.unsplash.com/photo-1552346154-21d32810aba3?w=600&auto=format&fit=crop&q=80",
+        description: "Desenvolvido para máxima tração em quadra e estabilidade lateral. Suporte no tornozelo e retorno de energia a cada salto.",
+        sizes: [39, 40, 41, 42, 43, 44],
+        badge: "Oferta",
+        colors: ["Laranja Solar", "Azul Elétrico"]
+      },
+      {
+        id: 4,
+        name: "Asics Gel Nimbus 26 Navy",
+        category: "Corrida",
+        price: 799.90,
+        oldPrice: 949.90,
+        rating: 5.0,
+        reviewsCount: 210,
+        image: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=600&auto=format&fit=crop&q=80",
+        description: "Aterrissagens ultra suaves com a tecnologia PureGEL e amortecimento FF BLAST PLUS ECO para suas maratonas e treinos longos.",
+        sizes: [38, 39, 40, 41, 42, 43, 44],
+        badge: "Top Avaliado",
+        colors: ["Azul / Laranja", "Cinza / Laranja"]
+      },
+      {
+        id: 5,
+        name: "New Balance Fresh Foam X",
+        category: "Caminhada",
+        price: 459.90,
+        oldPrice: 529.90,
+        rating: 4.6,
+        reviewsCount: 81,
+        image: "https://images.unsplash.com/photo-1539185441755-769473a23570?w=600&auto=format&fit=crop&q=80",
+        description: "A espuma mais macia já criada pela New Balance. Ideal para caminhadas prolongadas, trabalho em pé e máximo alívio nas articulações.",
+        sizes: [36, 37, 38, 39, 40, 41, 42],
+        badge: "Conforto",
+        colors: ["Azul Marinho / Laranja", "Grafite"]
+      },
+      {
+        id: 6,
+        name: "Under Armour HOVR Phantom",
+        category: "Treino",
+        price: 629.90,
+        oldPrice: 749.90,
+        rating: 4.8,
+        reviewsCount: 115,
+        image: "https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=600&auto=format&fit=crop&q=80",
+        description: "Sensação de gravidade zero com compressão dinâmica Energy Web. O calçado definitivo para musculação e treinos de alta intensidade.",
+        sizes: [38, 39, 40, 41, 42, 43],
+        badge: "Alta Tração",
+        colors: ["Laranja Vulcão", "Azul Escuro"]
+      },
+      {
+        id: 7,
+        name: "Vans Sport Style Orange",
+        category: "Casual",
+        price: 349.90,
+        oldPrice: 399.90,
+        rating: 4.9,
+        reviewsCount: 340,
+        image: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=600&auto=format&fit=crop&q=80",
+        description: "O clássico do streetwear reimaginado com palmilha esportiva PopCush para maior amortecimento de impacto e estilo autêntico.",
+        sizes: [36, 37, 38, 39, 40, 41, 42, 43],
+        badge: "Ícone",
+        colors: ["Laranja / Branco", "Azul Royal"]
+      },
+      {
+        id: 8,
+        name: "Mizuno Wave Rider Pro",
+        category: "Corrida",
+        price: 589.90,
+        oldPrice: 720.00,
+        rating: 4.7,
+        reviewsCount: 92,
+        image: "https://images.unsplash.com/photo-1575537302964-96cd47c06b1b?w=600&auto=format&fit=crop&q=80",
+        description: "Placa Mizuno Wave que dissipa a energia do impacto, proporcionando passada fluida, equilibrada e extrema estabilidade para corredores.",
+        sizes: [39, 40, 41, 42, 43],
+        badge: "Resistência",
+        colors: ["Azul Noite", "Laranja Neon"]
+      }
+    ];
+
+    // ================= ESTADO DA APLICAÇÃO =================
+    let cart = JSON.parse(localStorage.getItem('pulse_cart')) || [];
+    let favorites = JSON.parse(localStorage.getItem('pulse_favs')) || [];
+    let currentCategory = 'Todos';
+    let searchQuery = '';
+    let sortAsc = null;
+    let discountApplied = false;
+    let selectedSizeModal = null;
+    let currentModalProduct = null;
+
+    const CATEGORIES = ['Todos', 'Corrida', 'Treino', 'Basquete', 'Caminhada', 'Casual'];
+
+    // ================= INICIALIZAÇÃO =================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCategories();
+      renderProducts();
+      updateCartUI();
+      updateFavoritesBadge();
+      lucide.createIcons();
+    });
+
+    // ================= RENDERIZAÇÃO DE CATEGORIAS =================
+    function renderCategories() {
+      const container = document.getElementById('category-pills');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const isActive = cat === currentCategory;
+        const baseClass = "px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all duration-200 cursor-pointer ";
+        const activeClass = isActive 
+          ? "bg-brand-orange text-white shadow-glow-orange" 
+          : "bg-white text-slate-600 border border-slate-200 hover:border-brand-orange/50";
+        
+        return `<button onclick="filterCategory('${cat}')" class="${baseClass} ${activeClass}">${cat}</button>`;
+      }).join('');
+    }
+
+    function filterCategory(cat) {
+      currentCategory = cat;
+      renderCategories();
+      renderProducts();
+    }
+
+    // ================= BUSCA E ORDENAÇÃO =================
+    function handleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      document.getElementById('clear-search').classList.toggle('hidden', searchQuery.length === 0);
+      renderProducts();
+    }
+
+    function clearSearch() {
+      document.getElementById('search-input').value = '';
+      searchQuery = '';
+      document.getElementById('clear-search').classList.add('hidden');
+      renderProducts();
+    }
+
+    function toggleSort() {
+      if (sortAsc === null) sortAsc = true;
+      else if (sortAsc === true) sortAsc = false;
+      else sortAsc = null;
+
+      const label = document.getElementById('sort-label');
+      if (sortAsc === true) label.innerText = "Menor Preço";
+      else if (sortAsc === false) label.innerText = "Maior Preço";
+      else label.innerText = "Ordenar";
+
+      renderProducts();
+    }
+
+    // ================= RENDERIZAÇÃO DOS PRODUTOS =================
+    function renderProducts() {
+      const grid = document.getElementById('products-grid');
+      const noResults = document.getElementById('no-results');
+      const countEl = document.getElementById('product-count');
+
+      let list = PRODUCTS.filter(p => {
+        const matchCategory = currentCategory === 'Todos' || p.category === currentCategory;
+        const matchSearch = p.name.toLowerCase().includes(searchQuery) || p.category.toLowerCase().includes(searchQuery) || p.description.toLowerCase().includes(searchQuery);
+        return matchCategory && matchSearch;
+      });
+
+      if (sortAsc === true) list.sort((a, b) => a.price - b.price);
+      else if (sortAsc === false) list.sort((a, b) => b.price - a.price);
+
+      countEl.innerText = `${list.length} tênis`;
+
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        noResults.classList.remove('hidden');
+        return;
+      }
+
+      noResults.classList.add('hidden');
+
+      grid.innerHTML = list.map(item => {
+        const isFav = favorites.includes(item.id);
+        const formatPrice = item.price.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        const formatOldPrice = item.oldPrice.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+        return `
+          <div class="bg-white rounded-2xl p-3 border border-slate-100 shadow-sm hover:shadow-md transition-all flex flex-col justify-between relative group">
+            <!-- Badge Promo -->
+            <div class="flex items-center justify-between z-10">
+              <span class="text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-md bg-brand-navy text-white tracking-wide">
+                ${item.badge}
+              </span>
+              <button onclick="toggleFavorite(event, ${item.id})" class="w-7 h-7 rounded-full bg-slate-50 hover:bg-red-50 text-slate-400 hover:text-red-500 flex items-center justify-center transition-colors">
+                <i data-lucide="heart" class="w-3.5 h-3.5 ${isFav ? 'text-red-500 fill-red-500' : ''}"></i>
+              </button>
+            </div>
+
+            <!-- Imagem do Tênis -->
+            <div onclick="openProductModal(${item.id})" class="my-2 relative h-32 flex items-center justify-center cursor-pointer overflow-hidden rounded-xl bg-slate-50">
+              <img 
+                src="${item.image}" 
+                alt="${item.name}" 
+                class="h-full w-full object-contain p-2 group-hover:scale-110 transition-transform duration-300 drop-shadow-md"
+                loading="lazy"
+              />
+            </div>
+
+            <!-- Detalhes do Produto -->
+            <div onclick="openProductModal(${item.id})" class="cursor-pointer">
+              <div class="flex items-center space-x-1 text-amber-500 mb-0.5">
+                <i data-lucide="star" class="w-3 h-3 fill-amber-400 text-amber-400"></i>
+                <span class="text-[10px] font-extrabold text-slate-700">${item.rating}</span>
+                <span class="text-[9px] text-slate-400">(${item.reviewsCount})</span>
+              </div>
+              <h4 class="font-heading font-bold text-xs text-brand-navy line-clamp-1 leading-snug group-hover:text-brand-orange transition-colors">
+                ${item.name}
+              </h4>
+              <p class="text-[10px] text-slate-400 mb-2">${item.category}</p>
+            </div>
+
+            <!-- Preço e Botão Adicionar -->
+            <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+              <div>
+                <span class="text-[9px] text-slate-400 line-through block leading-none">${formatOldPrice}</span>
+                <span class="font-heading font-black text-xs text-brand-navy">${formatPrice}</span>
+              </div>
+              <button 
+                onclick="quickAddToCart(event, ${item.id})" 
+                class="w-7 h-7 rounded-lg bg-brand-orange hover:bg-brand-orange-dark text-white flex items-center justify-center shadow-glow-orange active:scale-90 transition-transform"
+                title="Adicionar ao carrinho"
+              >
+                <i data-lucide="plus" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    // ================= MODAL DO PRODUTO =================
+    function openProductModal(id) {
+      const product = PRODUCTS.find(p => p.id === id);
+      if (!product) return;
+
+      currentModalProduct = product;
+      selectedSizeModal = product.sizes[0];
+
+      const modal = document.getElementById('product-modal');
+      const content = document.getElementById('product-modal-content');
+      const body = document.getElementById('modal-details-body');
+
+      const formatPrice = product.price.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      const formatOldPrice = product.oldPrice.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      const isFav = favorites.includes(product.id);
+
+      body.innerHTML = `
+        <div class="relative bg-gradient-to-b from-slate-100 to-white rounded-2xl p-4 flex items-center justify-center mb-4">
+          <span class="absolute top-3 left-3 bg-brand-orange text-white text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-md">
+            ${product.badge}
+          </span>
+          <img src="${product.image}" alt="${product.name}" class="h-44 object-contain drop-shadow-xl transform -rotate-6 hover:rotate-0 transition-transform">
+        </div>
+
+        <div class="flex items-start justify-between">
+          <div>
+            <span class="text-xs text-brand-orange font-bold uppercase tracking-wider">${product.category}</span>
+            <h3 class="font-heading font-black text-lg text-brand-navy leading-tight mt-0.5">${product.name}</h3>
+          </div>
+          <button onclick="toggleFavorite(event, ${product.id}); openProductModal(${product.id});" class="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center text-slate-500">
+            <i data-lucide="heart" class="w-4 h-4 ${isFav ? 'text-red-500 fill-red-500' : ''}"></i>
+          </button>
+        </div>
+
+        <!-- Avaliação -->
+        <div class="flex items-center space-x-1 text-amber-500 my-2">
+          <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i>
+          <span class="text-xs font-bold text-slate-800">${product.rating}</span>
+          <span class="text-xs text-slate-400">(${product.reviewsCount} avaliações)</span>
+        </div>
+
+        <p class="text-xs text-slate-500 leading-relaxed my-3">${product.description}</p>
+
+        <!-- Cores Disponíveis -->
+        <div class="mb-3">
+          <label class="text-xs font-bold text-brand-navy block mb-1.5">Opções de Cor:</label>
+          <div class="flex gap-2">
+            ${product.colors.map(col => `
+              <span class="text-[11px] font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg border border-slate-200">
+                ${col}
+              </span>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Seletor de Tamanho -->
+        <div class="mb-4">
+          <div class="flex justify-between items-center mb-1.5">
+            <label class="text-xs font-bold text-brand-navy">Escolha o Tamanho (BR):</label>
+            <span class="text-[10px] text-slate-400 underline cursor-pointer">Guia de medidas</span>
+          </div>
+          <div class="flex flex-wrap gap-2" id="modal-sizes-group">
+            ${product.sizes.map(size => `
+              <button 
+                onclick="selectSize(${size})" 
+                class="size-btn-${size} w-10 h-10 rounded-xl font-heading font-bold text-xs border transition-all ${size === selectedSizeModal ? 'bg-brand-navy text-white border-brand-navy shadow-md' : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-brand-orange'}"
+              >
+                ${size}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Preço e Botão Adicionar -->
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+          <div>
+            <span class="text-xs text-slate-400 line-through block">${formatOldPrice}</span>
+            <span class="font-heading font-black text-xl text-brand-orange">${formatPrice}</span>
+          </div>
+          <button onclick="addToCartFromModal()" class="px-6 py-3 bg-brand-navy hover:bg-brand-navy-light text-white font-heading font-bold text-xs rounded-xl shadow-glow-navy flex items-center space-x-2 active:scale-95 transition-all">
+            <i data-lucide="shopping-bag" class="w-4 h-4 text-brand-orange"></i>
+            <span>Adicionar ao Carrinho</span>
+          </button>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      setTimeout(() => {
+        content.classList.remove('translate-y-full');
+      }, 10);
+
+      lucide.createIcons();
+    }
+
+    function selectSize(size) {
+      selectedSizeModal = size;
+      if (!currentModalProduct) return;
+      currentModalProduct.sizes.forEach(s => {
+        const btn = document.querySelector(`.size-btn-${s}`);
+        if (btn) {
+          if (s === size) {
+            btn.className = `size-btn-${s} w-10 h-10 rounded-xl font-heading font-bold text-xs border transition-all bg-brand-navy text-white border-brand-navy shadow-md`;
+          } else {
+            btn.className = `size-btn-${s} w-10 h-10 rounded-xl font-heading font-bold text-xs border transition-all bg-slate-50 text-slate-700 border-slate-200 hover:border-brand-orange`;
+          }
+        }
+      });
+    }
+
+    function closeProductModal() {
+      const modal = document.getElementById('product-modal');
+      const content = document.getElementById('product-modal-content');
+      content.classList.add('translate-y-full');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+      }, 300);
+    }
+
+    // ================= CARRINHO DE COMPRAS FUNCIONAL =================
+    function quickAddToCart(e, id) {
+      if (e) e.stopPropagation();
+      const product = PRODUCTS.find(p => p.id === id);
+      if (!product) return;
+      
+      const defaultSize = product.sizes[0];
+      addItemToCart(product, defaultSize);
+    }
+
+    function quickAddHero() {
+      quickAddToCart(null, 1);
+      openCart();
+    }
+
+    function addToCartFromModal() {
+      if (!currentModalProduct) return;
+      addItemToCart(currentModalProduct, selectedSizeModal || currentModalProduct.sizes[0]);
+      closeProductModal();
+      openCart();
+    }
+
+    function addItemToCart(product, size) {
+      const existing = cart.find(item => item.id === product.id && item.size === size);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push({
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          image: product.image,
+          category: product.category,
+          size: size,
+          quantity: 1
+        });
+      }
+      saveCart();
+      updateCartUI();
+      showToast(`"${product.name}" (Tam. ${size}) adicionado!`);
+    }
+
+    function updateCartQuantity(index, delta) {
+      if (!cart[index]) return;
+      cart[index].quantity += delta;
+      if (cart[index].quantity <= 0) {
+        cart.splice(index, 1);
+      }
+      saveCart();
+      updateCartUI();
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      saveCart();
+      updateCartUI();
+      showToast("Item removido do carrinho");
+    }
+
+    function saveCart() {
+      localStorage.setItem('pulse_cart', JSON.stringify(cart));
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+      const cartBadge = document.getElementById('cart-badge');
+      const navCartCount = document.getElementById('nav-cart-count');
+      const totalTag = document.getElementById('cart-items-total-tag');
+
+      if (totalItems > 0) {
+        cartBadge.innerText = totalItems;
+        cartBadge.classList.remove('hidden');
+        navCartCount.innerText = totalItems;
+        navCartCount.classList.remove('hidden');
+      } else {
+        cartBadge.classList.add('hidden');
+        navCartCount.classList.add('hidden');
+      }
+
+      totalTag.innerText = `${totalItems} ${totalItems === 1 ? 'item' : 'itens'}`;
+
+      const listContainer = document.getElementById('cart-items-list');
+
+      if (cart.length === 0) {
+        listContainer.innerHTML = `
+          <div class="py-12 flex flex-col items-center justify-center text-center">
+            <div class="w-16 h-16 rounded-full bg-brand-orange/10 flex items-center justify-center text-brand-orange mb-3">
+              <i data-lucide="shopping-cart" class="w-8 h-8"></i>
+            </div>
+            <h4 class="font-heading font-bold text-slate-800 text-sm">Seu carrinho está vazio</h4>
+            <p class="text-xs text-slate-400 mt-1 max-w-[200px]">Adicione tênis incríveis para turbinar seus treinos!</p>
+            <button onclick="closeCart()" class="mt-4 px-5 py-2 bg-brand-navy text-white text-xs font-bold rounded-xl shadow">Ver Modelos</button>
+          </div>
+        `;
+        document.getElementById('cart-subtotal').innerText = "R$ 0,00";
+        document.getElementById('cart-total').innerText = "R$ 0,00";
+        lucide.createIcons();
+        return;
+      }
+
+      let subtotal = 0;
+      listContainer.innerHTML = cart.map((item, idx) => {
+        const itemTotal = item.price * item.quantity;
+        subtotal += itemTotal;
+        return `
+          <div class="flex items-center space-x-3 pt-3 first:pt-0">
+            <div class="w-16 h-16 bg-slate-100 rounded-xl p-1 flex items-center justify-center flex-shrink-0">
+              <img src="${item.image}" alt="${item.name}" class="h-full w-full object-contain">
+            </div>
+            <div class="flex-1 min-w-0">
+              <h4 class="font-heading font-bold text-xs text-brand-navy truncate">${item.name}</h4>
+              <p class="text-[10px] text-slate-400">Tam: <span class="font-bold text-slate-700">${item.size}</span> | ${(item.price).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</p>
+              <div class="flex items-center space-x-2 mt-2">
+                <div class="flex items-center border border-slate-200 rounded-lg bg-white">
+                  <button onclick="updateCartQuantity(${idx}, -1)" class="w-6 h-6 flex items-center justify-center text-slate-600 hover:bg-slate-100 rounded-l-lg">-</button>
+                  <span class="w-6 text-center text-xs font-bold text-brand-navy">${item.quantity}</span>
+                  <button onclick="updateCartQuantity(${idx}, 1)" class="w-6 h-6 flex items-center justify-center text-slate-600 hover:bg-slate-100 rounded-r-lg">+</button>
+                </div>
+                <button onclick="removeFromCart(${idx})" class="text-slate-400 hover:text-red-500 p-1">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+            <div class="text-right">
+              <span class="font-heading font-bold text-xs text-brand-navy">${itemTotal.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      let total = subtotal;
+      if (discountApplied) {
+        const discount = subtotal * 0.10;
+        total = subtotal - discount;
+        document.getElementById('coupon-discount-row').classList.remove('hidden');
+        document.getElementById('coupon-discount-val').innerText = `- ${discount.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}`;
+      } else {
+        document.getElementById('coupon-discount-row').classList.add('hidden');
+      }
+
+      document.getElementById('cart-subtotal').innerText = subtotal.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      document.getElementById('cart-total').innerText = total.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+      lucide.createIcons();
+    }
+
+    function openCart() {
+      const drawer = document.getElementById('cart-drawer');
+      const content = document.getElementById('cart-drawer-content');
+      drawer.classList.remove('hidden');
+      setTimeout(() => {
+        content.classList.remove('translate-y-full');
+      }, 10);
+    }
+
+    function closeCart() {
+      const drawer = document.getElementById('cart-drawer');
+      const content = document.getElementById('cart-drawer-content');
+      content.classList.add('translate-y-full');
+      setTimeout(() => {
+        drawer.classList.add('hidden');
+      }, 300);
+    }
+
+    function applyCoupon() {
+      const input = document.getElementById('coupon-input');
+      const val = input.value.trim().toUpperCase();
+      if (val === 'PULSE10') {
+        discountApplied = true;
+        showToast("Cupom de 10% aplicado com sucesso!");
+        updateCartUI();
+      } else {
+        showToast("Cupom inválido. Tente 'PULSE10'");
+      }
+    }
+
+    function checkoutOrder() {
+      if (cart.length === 0) {
+        showToast("Seu carrinho está vazio!");
+        return;
+      }
+
+      let summary = "Olá! Gostaria de finalizar meu pedido na *PulseKicks*:%0A%0A";
+      let total = 0;
+      cart.forEach((item) => {
+        const sub = item.price * item.quantity;
+        total += sub;
+        summary += `👟 *${item.name}*%0A   - Tamanho: ${item.size}%0A   - Qtd: ${item.quantity}x%0A   - Valor: ${sub.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}%0A%0A`;
+      });
+
+      if (discountApplied) {
+        const desc = total * 0.1;
+        total -= desc;
+        summary += `🎟️ *Cupom PULSE10:* -${desc.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}%0A`;
+      }
+
+      summary += `💰 *TOTAL FINAL:* ${total.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}%0A🚚 *Frete:* GRÁTIS`;
+
+      const whatsappUrl = `https://api.whatsapp.com/send?phone=5511999999999&text=${summary}`;
+      window.open(whatsappUrl, '_blank');
+      
+      cart = [];
+      saveCart();
+      updateCartUI();
+      closeCart();
+      showToast("Pedido gerado com sucesso! Abrindo WhatsApp...");
+    }
+
+    // ================= FAVORITOS =================
+    function toggleFavorite(e, id) {
+      if (e) e.stopPropagation();
+      const index = favorites.indexOf(id);
+      if (index > -1) {
+        favorites.splice(index, 1);
+        showToast("Removido dos favoritos");
+      } else {
+        favorites.push(id);
+        showToast("Adicionado aos favoritos!");
+      }
+      localStorage.setItem('pulse_favs', JSON.stringify(favorites));
+      updateFavoritesBadge();
+      renderProducts();
+      renderFavoritesList();
+    }
+
+    function updateFavoritesBadge() {
+      const badge = document.getElementById('fav-badge');
+      if (favorites.length > 0) {
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function toggleFavoritesModal() {
+      const modal = document.getElementById('fav-modal');
+      const content = document.getElementById('fav-modal-content');
+      if (modal.classList.contains('hidden')) {
+        renderFavoritesList();
+        modal.classList.remove('hidden');
+        setTimeout(() => content.classList.remove('translate-y-full'), 10);
+      } else {
+        content.classList.add('translate-y-full');
+        setTimeout(() => modal.classList.add('hidden'), 300);
+      }
+    }
+
+    function renderFavoritesList() {
+      const container = document.getElementById('fav-items-list');
+      const favProducts = PRODUCTS.filter(p => favorites.includes(p.id));
+
+      if (favProducts.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-8 text-slate-400">
+            <i data-lucide="heart-off" class="w-8 h-8 mx-auto mb-2 text-slate-300"></i>
+            <p class="text-xs">Você ainda não favoritou nenhum tênis.</p>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      container.innerHTML = favProducts.map(p => `
+        <div class="flex items-center justify-between p-2 bg-slate-50 rounded-xl border border-slate-100">
+          <div class="flex items-center space-x-3">
+            <img src="${p.image}" alt="${p.name}" class="w-12 h-12 object-contain bg-white rounded-lg p-1">
+            <div>
+              <h4 class="font-heading font-bold text-xs text-brand-navy">${p.name}</h4>
+              <span class="text-xs font-extrabold text-brand-orange">${(p.price).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</span>
+            </div>
+          </div>
+          <div class="flex items-center space-x-1.5">
+            <button onclick="quickAddToCart(event, ${p.id})" class="px-2.5 py-1.5 bg-brand-orange text-white text-[10px] font-bold rounded-lg shadow-glow-orange flex items-center space-x-1">
+              <i data-lucide="shopping-bag" class="w-3 h-3"></i>
+              <span>Comprar</span>
+            </button>
+            <button onclick="toggleFavorite(event, ${p.id})" class="text-slate-400 hover:text-red-500 p-1">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    // ================= TOAST NOTIFICATION =================
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.innerText = msg;
+      
+      toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2500);
+    }
+
+    // ================= NAVEGAÇÃO / TABS =================
+    function switchTab(tab) {
+      if (tab === 'home') {
+        currentCategory = 'Todos';
+        renderCategories();
+        renderProducts();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (tab === 'catalog') {
+        const el = document.getElementById('products-grid');
+        el.scrollIntoView({ behavior: 'smooth' });
+      } else if (tab === 'favs') {
+        toggleFavoritesModal();
+      }
+    }
+
+    function openInfoModal() {
+      showToast("Área de perfil e pedidos em sincronização.");
+    }
+  </script>
+</body>
+</html>
